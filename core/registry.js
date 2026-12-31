@@ -34,7 +34,8 @@ function createRegistry(modules, settings) {
     const mod = byName.get(name);
     return Boolean(mod) && (mod.required || (settings.get(guildId, 'modules')[name] ?? mod.enabledByDefault));
   }
-  const dynamic = (mod, guildId) => (mod.dynamicCommands?.(guildId) ?? []).map(prepare);
+  // Discord rejects the whole list if a name repeats, which could happen when an update adds a command.
+  const dynamic = (mod, guildId) => (mod.dynamicCommands?.(guildId) ?? []).filter(command => !commands.has(command.data.name)).map(prepare);
   return {
     modules,
     isEnabled,

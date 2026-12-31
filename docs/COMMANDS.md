@@ -82,7 +82,10 @@ Three 🍅 reactions or five `:true:` reactions on a message get a reply.
 | customcommands | `/customcommand set`, `remove`, `list` (Manage Server) |
 | reports | `/report` |
 | trivia | `/trivia start`, `stop`, `scores` |
+| leaderboard | `/leaderboard` |
 
 Two of these need setting up first. Pick a private officer channel with `/settings reports`, and choose the roles members can take with `/selfroles add`. Until then, `/report` tells people to message an officer and `/roles` says there is nothing to pick.
 
 Roles with moderation permissions can't be self-assigned, and a role disappears from `/roles` if it gets one later. You can make up to 50 custom commands, and they never ping anyone. Officers can see who sent a report.
+
+The leaderboard ranks people by words typed. It starts from zero when the bot first runs with it, skips bots, and saves only the totals, never the messages. It stops counting while the module is off.

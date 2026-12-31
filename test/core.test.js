@@ -52,6 +52,10 @@ test('every module is on in a new server', () => {
   const registry = createRegistry(loadModules(), createSettings(file('settings-new')));
   assert.deepEqual(registry.modules.filter(m => !registry.isEnabled('new', m.name)).map(m => m.name), []);
 });
+test('a custom command with the same name as a newer built-in one does not break the command menu', () => {
+  const registry = createRegistry([mod('fun'), mod('custom', { dynamicCommands: () => [cmd('fun-cmd'), cmd('rules')] })], createSettings(file('settings-clash')));
+  assert.deepEqual(registry.commandsFor('g').map(c => c.name), ['fun-cmd', 'custom-cmd', 'rules']);
+});
 test('duplicate command names are rejected at startup', () => {
   assert.throws(() => createRegistry([mod('a', { commands: [cmd('same')] }), mod('b', { commands: [cmd('same')] })], createSettings(file('settings-e'))), /Duplicate/);
 });
