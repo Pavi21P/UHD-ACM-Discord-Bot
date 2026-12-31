@@ -1,0 +1,50 @@
+{
+  "programming": [
+    ["What does the % operator return in most languages?", "The remainder of a division", "A percentage", "The quotient of a division", "The larger number"],
+    ["In Python, what does len(\"ACM\") return?", "3", "2", "4", "An error"],
+    ["Which keyword defines a named function in Python?", "def", "func", "function", "define"],
+    ["What does DRY stand for?", "Don't Repeat Yourself", "Do Refactor Yearly", "Debug, Run, Yield", "Data Requires YAML"],
+    ["In Java, which keyword stops a class from being extended?", "final", "static", "private", "const"],
+    ["What does git commit do?", "Saves a snapshot of staged changes", "Uploads your changes to GitHub", "Deletes a branch", "Downloads the latest changes"],
+    ["In JavaScript, what does typeof null return?", "\"object\"", "\"null\"", "\"undefined\"", "\"number\""],
+    ["What does the WHERE clause do in SQL?", "Filters rows", "Sorts rows", "Joins tables", "Renames columns"],
+    ["What is recursion?", "A function calling itself", "A loop that never ends", "Two threads sharing memory", "Copying a variable"],
+    ["What is the index of the first element of an array in C?", "0", "1", "-1", "It depends on the type"]
+  ],
+  "algorithms": [
+    ["What is the worst-case time of binary search on a sorted array?", "O(log n)", "O(n)", "O(1)", "O(n log n)"],
+    ["Which data structure is last in, first out?", "Stack", "Queue", "Heap", "Hash table"],
+    ["Which data structure does breadth-first search normally use?", "Queue", "Stack", "Heap", "Binary search tree"],
+    ["What is the average time to look up a key in a hash table?", "O(1)", "O(n)", "O(log n)", "O(n²)"],
+    ["What is the worst-case time of basic quicksort?", "O(n²)", "O(n log n)", "O(n)", "O(log n)"],
+    ["Which sort is O(n log n) even in the worst case?", "Merge sort", "Bubble sort", "Insertion sort", "Selection sort"],
+    ["What does Dijkstra's algorithm find when no edge weight is negative?", "Shortest paths from one node", "A minimum spanning tree", "The longest path", "A topological order"],
+    ["How many edges does a tree with n nodes have?", "n - 1", "n", "n + 1", "2n"],
+    ["Where is the smallest element of a min-heap?", "At the root", "In the last leaf", "In the leftmost leaf", "It could be anywhere"],
+    ["Which technique saves the answers to overlapping subproblems?", "Dynamic programming", "Brute force", "Greedy choice", "Random sampling"]
+  ],
+  "history": [
+    ["Who is credited with publishing the first algorithm meant for a machine?", "Ada Lovelace", "Grace Hopper", "Alan Turing", "John von Neumann"],
+    ["Who started the Linux kernel?", "Linus Torvalds", "Richard Stallman", "Dennis Ritchie", "Ken Thompson"],
+    ["What does ACM stand for?", "Association for Computing Machinery", "American Computer Makers", "Advanced Code Movement", "Academy of Computer Mathematics"],
+    ["Which prize is often called the Nobel Prize of computing?", "The Turing Award", "The Fields Medal", "The Abel Prize", "The Pulitzer Prize"],
+    ["Who invented the World Wide Web?", "Tim Berners-Lee", "Vint Cerf", "Bill Gates", "Steve Jobs"],
+    ["Which language did Dennis Ritchie create at Bell Labs?", "C", "Java", "Pascal", "Python"],
+    ["In what year was the ACM founded?", "1947", "1935", "1958", "1969"],
+    ["Who created Python?", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup", "Brendan Eich"],
+    ["ARPANET was a forerunner of what?", "The internet", "Unix", "Bluetooth", "GPS"],
+    ["Grace Hopper is known for pioneering work on what?", "Compilers", "Web browsers", "Computer mice", "Video games"]
+  ],
+  "networks": [
+    ["What is the default port for HTTPS?", "443", "80", "22", "25"],
+    ["What does DNS mainly do?", "Turns domain names into IP addresses", "Encrypts web traffic", "Blocks viruses", "Speeds up Wi-Fi"],
+    ["What is the best defence against SQL injection?", "Parameterized queries", "Longer passwords", "Using HTTPS", "Turning off cookies"],
+    ["How many bits are in an IPv4 address?", "32", "64", "128", "16"],
+    ["Which protocol delivers data reliably and in order?", "TCP", "UDP", "IP", "ICMP"],
+    ["What is the default port for SSH?", "22", "21", "23", "443"],
+    ["What is phishing?", "Tricking people into giving up information", "Flooding a server with traffic", "Guessing every password", "Listening to Wi-Fi signals"],
+    ["How should a website store passwords?", "As salted hashes", "As plain text", "In Base64", "In a hidden HTML field"],
+    ["Which HTTP status code means Not Found?", "404", "500", "403", "301"],
+    ["In public-key cryptography, which key must stay secret?", "The private key", "The public key", "Both keys", "Neither key"]
+  ]
+}

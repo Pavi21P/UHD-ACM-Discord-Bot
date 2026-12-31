@@ -1,24 +1,23 @@
 {
-  "name": "discord-bot-project",
-  "version": "1.0.0",
+  "name": "acmuhd-bot",
+  "version": "2.0.0",
   "main": "index.js",
   "scripts": {
     "deploy": "node deploy-commands.js",
     "start": "node index.js",
-    "test": "node --test",
+    "test": "node --test \"test/*.test.js\"",
     "check": "node scripts/check.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Discord bot for ACM at UHD, built from modules officers control in Discord.",
   "dependencies": {
     "@discordjs/builders": "^1.11.2",
     "@discordjs/rest": "^2.5.0",
     "discord-api-types": "^0.38.9",
     "discord.js": "^14.19.3",
     "dotenv": "^16.6.1",
-    "express": "^5.2.1",
     "sharp": "^0.34.5"
   },
   "devDependencies": {
