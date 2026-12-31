@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="ACMUHD Bot">
+  <title>ACMUHD Bot</title>
+  <defs>
+    <clipPath id="bubble">
+      <path d="M36 0H112A36 36 0 0 1 148 36V84A36 36 0 0 1 112 120H72L38 148V120H36A36 36 0 0 1 0 84V36A36 36 0 0 1 36 0Z"/>
+    </clipPath>
+  </defs>
+  <rect width="880" height="220" rx="24" fill="#ebf1f9"/>
+  <g transform="translate(52 38)">
+    <g clip-path="url(#bubble)">
+      <rect width="148" height="148" fill="#2f6fc4"/>
+      <polygon points="0,0 148,0 148,24 0,70" fill="#6fa3e6"/>
+      <polygon points="148,60 148,148 20,148" fill="#1d4a8f"/>
+    </g>
+    <g stroke="#ebf1f9" stroke-width="13" stroke-linecap="round">
+      <line x1="50" y1="50" x2="50" y2="68"/>
+      <line x1="98" y1="50" x2="98" y2="68"/>
+    </g>
+  </g>
+  <text x="236" y="134" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#14284b">ACMUHD Bot</text>
+</svg>
