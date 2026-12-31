@@ -44,6 +44,8 @@ You can't act on yourself, the bot, the server owner, or anyone with an equal or
 
 A warning is worth 1 point unless you set more. `/warnactions` picks what happens at a point total, such as a one-hour timeout at 3. If one warning jumps past several totals, only the highest one runs.
 
+Admins can warn anyone, including other admins and the owner. Everyone else can only warn people below their own highest role. A warning that an admin gives or gets never leads to an automatic ban, and it won't time out or kick someone the admin doesn't outrank.
+
 `/mywarnings` doesn't show who gave the warning. Moderators can't remove their own warnings.
 
 ## Filter

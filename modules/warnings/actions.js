@@ -65,4 +65,4 @@ const command = {
     return interaction.editReply(`Saved. At ${describe(entry)}.`);
   }
 };
-module.exports = { command, crossed, runAction, getActions };
+module.exports = { command, crossed, runAction, getActions, describe };

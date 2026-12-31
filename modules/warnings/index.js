@@ -1,10 +1,11 @@
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits: P, MessageFlags } = require('discord.js');
 const store = require('./store');
-const { command: warnactions, crossed, runAction, getActions } = require('./actions');
+const { command: warnactions, crossed, runAction, getActions, describe } = require('./actions');
 const { logAction, caseLabel } = require('../../core/cases');
 const { canModerate, CANNOT_MODERATE, fetchMember } = require('../../core/permissions');
 const { paginate } = require('../../core/pages');
 const quiet = content => ({ content, allowedMentions: { parse: [] } });
+const isAdmin = member => member.permissions.has(P.Administrator);
 const plural = n => `${n} point${n === 1 ? '' : 's'}`;
 
 const warn = {
@@ -22,7 +23,11 @@ const warn = {
     const actor = await guild.members.fetch(moderator.id);
     const target = await fetchMember(guild, user.id);
     if (!target) return interaction.editReply('That person is not in this server.');
-    if (!canModerate(actor, target, guild.ownerId, interaction.client.user.id)) return interaction.editReply(CANNOT_MODERATE);
+    if ([moderator.id, interaction.client.user.id].includes(user.id)) return interaction.editReply('You cannot warn yourself or me.');
+    // Admins can warn anyone, but that must not let them punish people they could not moderate directly.
+    const outranks = canModerate(actor, target, guild.ownerId, interaction.client.user.id);
+    if (!outranks && !isAdmin(actor)) return interaction.editReply(CANNOT_MODERATE);
+    const skips = action => !outranks || (action.action === 'ban' && (isAdmin(actor) || isAdmin(target)));
 
     const { before, after } = store.addWarning(guild.id, user.id, moderator.id, reason, points);
     let note = '';
@@ -36,7 +41,10 @@ const warn = {
     }
     const entry = await logAction(guild, 'warn', user, moderator, reason, { points });
     const lines = [`⚠️ ${user.tag} has been warned: ${reason}\n${plural(points)}, ${after} in total${caseLabel(entry)}.${note}`];
-    const action = crossed(getActions(guild.id), before, after);
+    const actions = getActions(guild.id);
+    const skipped = crossed(actions.filter(skips), before, after);
+    if (skipped) lines.push(`They reached ${describe(skipped)}. I skipped that because an admin is involved.`);
+    const action = crossed(actions.filter(a => !skips(a)), before, after);
     if (action) lines.push(await runAction(guild, target, moderator, action));
     await interaction.editReply(quiet(lines.join('\n')));
   }

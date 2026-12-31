@@ -66,8 +66,7 @@ test('one warning triggers at most one action: the highest threshold it crosses'
   assert.equal(crossed(actions, 1, 6).action, 'kick');
   assert.equal(crossed(actions, 3, 4), null, 'does not repeat an action already passed');
 });
-function warnInteraction(guildId, target, options = {}) {
-  const actor = member('mod', 5);
+function warnInteraction(guildId, target, options = {}, actor = member('mod', 5)) {
   return command({ target: { id: target.id, tag: target.id }, reason: 'rude', ...options }, { guild: guild(guildId, { members: { fetch: async id => (id === 'mod' ? actor : target) } }) });
 }
 test('warn refuses the owner and higher or equal roles', async () => {
@@ -77,6 +76,47 @@ test('warn refuses the owner and higher or equal roles', async () => {
     assert.match(i.last(), /cannot moderate/);
     assert.equal(getWarnings('w1', target.id).length, 0);
   }
+});
+const admin = (id, position, extra = {}) => member(id, position, [P.Administrator], { bannable: true, kickable: true, moderatable: true, send: async () => {}, ...extra });
+test('admins can warn other admins, the owner and members whatever their roles, but not themselves or the bot', async () => {
+  const { getWarnings } = require('../modules/warnings/store');
+  const warnAs = async target => { const i = warnInteraction('a1', target, {}, admin('mod', 5)); await get('warn').execute(i); return i.last(); };
+  for (const target of [admin('equal', 5), admin('higher', 6), admin('owner', 9), member('m', 7, [], { send: async () => {} })]) {
+    assert.match(await warnAs(target), /has been warned/);
+    assert.equal(getWarnings('a1', target.id).length, 1);
+  }
+  for (const id of ['mod', 'bot']) {
+    assert.match(await warnAs(admin(id, 1)), /cannot warn yourself or me/);
+    assert.equal(getWarnings('a1', id).length, 0);
+  }
+});
+test('a warning an admin gives or gets never bans automatically', async () => {
+  settings.set('a2', 'warnings', { actions: [{ points: 3, action: 'timeout', durationMs: 3600000 }, { points: 5, action: 'ban' }] });
+  const run = async (actor, target) => {
+    const done = [];
+    Object.assign(target, { ban: async () => done.push('ban'), timeout: async () => done.push('timeout'), kick: async () => done.push('kick'), send: async () => {}, bannable: true, moderatable: true });
+    const i = warnInteraction('a2', target, { points: 5 }, actor); await get('warn').execute(i);
+    return [done, i.last()];
+  };
+  let [done, reply] = await run(admin('mod', 5), member('member', 1));
+  assert.deepEqual(done, ['timeout'], 'the lower action still runs');
+  assert.match(reply, /5 points: ban.*skipped/);
+  [done, reply] = await run(admin('mod', 5), admin('peer', 5));
+  assert.deepEqual(done, []);
+  assert.match(reply, /skipped/);
+  [done] = await run(member('mod', 5), admin('lower-admin', 1));
+  assert.ok(!done.includes('ban'));
+  [done] = await run(member('mod', 5), member('other', 1));
+  assert.deepEqual(done, ['ban'], 'other moderators still trigger the ban that was set up');
+});
+test('an admin cannot use warnings to kick someone they do not outrank', async () => {
+  settings.set('a3', 'warnings', { actions: [{ points: 1, action: 'kick' }] });
+  const kicked = [];
+  const target = (id, position) => admin(id, position, { kick: async () => kicked.push(id) });
+  for (const t of [target('equal', 5), target('higher', 6), target('lower', 1)]) await get('warn').execute(warnInteraction('a3', t, {}, admin('mod', 5)));
+  assert.deepEqual(kicked, ['lower']);
+  const { getWarnings } = require('../modules/warnings/store');
+  assert.equal(getWarnings('a3', 'equal').length + getWarnings('a3', 'higher').length, 2, 'the warnings themselves are kept');
 });
 test('warn records even if the DM fails, and runs the configured action after the DM', async t => {
   t.mock.method(console, 'warn', () => {});
