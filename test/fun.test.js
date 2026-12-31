@@ -19,6 +19,27 @@ test('three tomatoes get one reply, other emoji none, and a failed reply can be 
   await react('🍅', 4); await react('🍅', 5);
   assert.equal(replies.length, 1);
 });
+test('handshake posts one of three different GIFs', async t => {
+  const run = async roll => {
+    t.mock.method(Math, 'random', () => roll);
+    const i = command(); await fun.commands.find(c => c.data.name === 'handshake').execute(i);
+    assert.equal(i.replies.length, 1);
+    return i.replies[0].embeds[0].data.image.url;
+  };
+  const urls = [await run(0), await run(0.5), await run(0.999)];
+  assert.equal(new Set(urls).size, 3);
+  for (const url of urls) assert.match(url, /^https:\/\/.+\.gif$/);
+});
+test('handshake with someone names and pings both people, and nobody else', async () => {
+  const run = async options => { const i = command(options, { user: { id: 'eliseo' } }); await fun.commands.find(c => c.data.name === 'handshake').execute(i); return i.replies[0]; };
+  const reply = await run({ user: { id: 'pavi' } });
+  assert.equal(reply.content, '<@eliseo> handshaked <@pavi>');
+  assert.deepEqual(reply.allowedMentions, { users: ['eliseo', 'pavi'] });
+  assert.match(reply.embeds[0].data.image.url, /\.gif$/);
+  // Discord rejects the message if the same person is listed twice.
+  assert.deepEqual((await run({ user: { id: 'eliseo' } })).allowedMentions, { users: ['eliseo'] });
+  assert.equal((await run({})).content, undefined);
+});
 test('img2gif refuses oversized files before downloading', async t => {
   t.mock.method(globalThis, 'fetch', () => { throw new Error('should not download'); });
   const i = command({ image: { name: 'a.png', contentType: 'image/png', size: 11 * 1024 * 1024 } });

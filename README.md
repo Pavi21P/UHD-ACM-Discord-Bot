@@ -14,7 +14,7 @@ Every feature is a module. Officers turn modules on or off and change their sett
 - Logs for joins, leaves, edits, deletions, and channel or role changes
 - Question of the Day from questions members submit
 - Self-assigned roles, custom commands, private reports, and CS trivia
-- `/say`, `/img2gif`, and pictures of Uni
+- `/say`, `/img2gif`, `/handshake`, and pictures of Uni
 
 ## Getting started
 

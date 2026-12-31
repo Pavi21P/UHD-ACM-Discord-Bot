@@ -68,6 +68,7 @@ One question goes out each day, at 10:00 unless you change it. If a post fails, 
 | `/userinfo`, `/roleinfo`, `/serverinfo` | Look something up. `/userinfo` includes the avatar |
 | `/img2gif` | Turn an image into a GIF (up to 10 MB) |
 | `/uni` | A picture of Uni |
+| `/handshake` | A random anime handshake GIF. Add a user to ping you both |
 
 `/say` can ping users, @everyone, and @here, but not roles. For @everyone and @here, you and the bot both need permission to mention everyone in that channel. For images, you both need Attach Files.
 
