@@ -13,7 +13,7 @@ Every feature is a module. Officers turn modules on or off and change their sett
 - Word filter, with limits on repeated messages and mass mentions
 - Logs for joins, leaves, edits, deletions, and channel or role changes
 - Question of the Day from questions members submit
-- Self-assigned roles, custom commands, private reports, and CS trivia (off by default)
+- Self-assigned roles, custom commands, private reports, and CS trivia
 - `/say`, `/img2gif`, and pictures of Uni
 
 ## Getting started
@@ -31,14 +31,15 @@ Fill in `.env`, then start the bot:
 npm start
 ~~~
 
-It adds its own slash commands. In your server, run `/settings logs` to pick a log channel and `/module list` to see what's on.
+It adds its own slash commands. In your server, run `/settings logs` to pick a log channel and `/settings reports` to pick a private channel for reports. Everything starts on; `/module disable` turns off what you don't want.
 
 Hosting it on Wispbyte or updating from an older version? See [hosting](docs/HOSTING.md).
 
 ## Commands
 
 ~~~text
-/module enable name:trivia
+/module disable name:fun
+/trivia start questions:5
 /tempban target:@user duration:3d reason:spam
 /warn target:@user points:2 reason:spam
 /filter add words:some phrase, another one

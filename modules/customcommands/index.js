@@ -54,7 +54,7 @@ const customcommand = {
 };
 
 module.exports = {
-  name: 'customcommands', description: 'Officers create commands that reply with text, such as /rules.', enabledByDefault: false,
+  name: 'customcommands', description: 'Officers create commands that reply with text, such as /rules.', enabledByDefault: true,
   commands: [customcommand], events: [], dynamicCommands,
   setupHint: () => 'Next, create one with `/customcommand set`.'
 };

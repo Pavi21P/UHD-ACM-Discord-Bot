@@ -48,6 +48,10 @@ test('turning a module off hides its commands in that server only', () => {
   assert.throws(() => registry.setEnabled('one', 'core', false), /cannot be turned off/);
   assert.throws(() => registry.setEnabled('one', 'nope', true), /No module/);
 });
+test('every module is on in a new server', () => {
+  const registry = createRegistry(loadModules(), createSettings(file('settings-new')));
+  assert.deepEqual(registry.modules.filter(m => !registry.isEnabled('new', m.name)).map(m => m.name), []);
+});
 test('duplicate command names are rejected at startup', () => {
   assert.throws(() => createRegistry([mod('a', { commands: [cmd('same')] }), mod('b', { commands: [cmd('same')] })], createSettings(file('settings-e'))), /Duplicate/);
 });

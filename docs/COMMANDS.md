@@ -71,9 +71,7 @@ One question goes out each day, at 10:00 unless you change it. If a post fails, 
 
 Three 🍅 reactions or five `:true:` reactions on a message get a reply.
 
-## Off by default
-
-Turn these on with `/module enable`.
+## Community
 
 | Module | Commands |
 | --- | --- |
@@ -81,5 +79,7 @@ Turn these on with `/module enable`.
 | customcommands | `/customcommand set`, `remove`, `list` (Manage Server) |
 | reports | `/report` |
 | trivia | `/trivia start`, `stop`, `scores` |
+
+Two of these need setting up first. Pick a private officer channel with `/settings reports`, and choose the roles members can take with `/selfroles add`. Until then, `/report` tells people to message an officer and `/roles` says there is nothing to pick.
 
 Roles with moderation permissions can't be self-assigned, and a role disappears from `/roles` if it gets one later. You can make up to 50 custom commands, and they never ping anyone. Officers can see who sent a report.

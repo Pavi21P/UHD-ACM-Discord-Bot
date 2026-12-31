@@ -54,6 +54,6 @@ const trivia = {
   }
 };
 module.exports = {
-  name: 'trivia', description: 'Computer science trivia games with a leaderboard.', enabledByDefault: false,
+  name: 'trivia', description: 'Computer science trivia games with a leaderboard.', enabledByDefault: true,
   commands: [trivia], events: [], component: answer
 };

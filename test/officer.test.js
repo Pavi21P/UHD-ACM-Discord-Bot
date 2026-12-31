@@ -23,7 +23,7 @@ test('a failed menu update is reported but the choice is kept', async t => {
   t.mock.method(console, 'error', () => {});
   const i = command({ sub: 'enable', name: 'reports' }, { guild: inGuild('m2') });
   await get('module').execute(i, { registry, sync: async () => { throw new Error('Missing Access'); } });
-  assert.equal(registry.isEnabled('m2', 'reports'), true);
+  assert.equal(settings.get('m2', 'modules').reports, true);
   assert.match(i.last(), /could not update/);
   assert.match(i.last(), /\/settings reports/, 'explains the next setup step');
 });

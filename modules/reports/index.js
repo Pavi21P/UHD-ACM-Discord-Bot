@@ -35,7 +35,7 @@ const report = {
   }
 };
 module.exports = {
-  name: 'reports', description: 'Members privately report problems to an officer channel.', enabledByDefault: false,
+  name: 'reports', description: 'Members privately report problems to an officer channel.', enabledByDefault: true,
   commands: [report], events: [],
   setupHint: guild => (getChannel(guild) ? null : 'Next, choose a private officer channel with `/settings reports`.')
 };

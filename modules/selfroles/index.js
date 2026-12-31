@@ -87,7 +87,7 @@ async function component(interaction) {
 }
 
 module.exports = {
-  name: 'selfroles', description: 'Members pick their own roles from a list officers choose.', enabledByDefault: false,
+  name: 'selfroles', description: 'Members pick their own roles from a list officers choose.', enabledByDefault: true,
   commands: [selfroles, roles], events: [], component,
   setupHint: () => 'Next, choose the roles with `/selfroles add`.'
 };
